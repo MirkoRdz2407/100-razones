@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170817">
+<title>100 razones para mi pugluita ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap');
+
+:root {
+  --pink: #ff55b4;
+  --pink-light: #ffd1eb;
+  --ink: #42132f;
+  --night: #170817;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,55,166,.22), transparent 24%),
+    radial-gradient(circle at 85% 75%, rgba(170,50,155,.25), transparent 27%),
+    radial-gradient(circle at 50% 0%, #3a1237 0, transparent 45%),
+    var(--night);
+  position: relative;
+}
+
+body::before {
+  content: "♡     ✦       ♡       ·       ✧       ♡       ✦";
+  position: fixed;
+  inset: 0;
+  color: rgba(255,131,203,.23);
+  font-size: clamp(22px,5vw,46px);
+  letter-spacing: 22px;
+  line-height: 2.2;
+  overflow: hidden;
+  pointer-events: none;
+  word-break: break-all;
+  z-index: 0;
+}
+
+.wrap {
+  width: min(100%,760px);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tiny-heart {
+  color: var(--pink-light);
+  font-size: 25px;
+  text-shadow: 0 0 16px var(--pink);
+  margin-bottom: 4px;
+}
+
+h1 {
+  font-family: 'Pacifico',cursive;
+  color: #ff9bd4;
+  font-size: clamp(2.35rem,8vw,4.5rem);
+  line-height: 1.18;
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 0 0 9px #ff48ae, 0 0 25px rgba(255,54,174,.65);
+}
+
+.subtitle {
+  font-family: 'Pacifico',cursive;
+  font-size: clamp(1.15rem,4vw,1.8rem);
+  color: #fff0fa;
+  margin: 7px 0 8px;
+}
+
+.nickname {
+  display: block;
+  color: #ff8dce;
+  font-family: 'Pacifico',cursive;
+  font-size: clamp(1.4rem,5vw,2.15rem);
+  margin: 0 0 25px;
+}
+
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 26px;
+  max-width: 650px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 17px;
+  border: 2px solid #ff8dce;
+  border-radius: 99px;
+  padding: 2px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 13px rgba(255,80,181,.38);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 1%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#ff80c9,#ff36a8);
+  box-shadow: 0 0 12px #ff59b8;
+  transition: width .35s ease;
+}
+
+.progress-label {
+  min-width: 68px;
+  color: #ffe5f4;
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.reason-card {
+  min-height: 310px;
+  padding: 28px clamp(18px,5vw,46px);
+  border-radius: 30px;
+  border: 3px solid #ff8dce;
+  outline: 1px dashed rgba(197,38,130,.55);
+  outline-offset: -11px;
+  background: linear-gradient(145deg,#fff0fa,#ffd4eb 65%,#ffeafa);
+  color: var(--ink);
+  box-shadow: 0 0 15px #ff4cb4,0 0 42px rgba(255,65,177,.36);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.card-heart {
+  font-size: 30px;
+  color: #71164d;
+  margin-bottom: 9px;
+}
+
+.reason-number {
+  display: inline-block;
+  padding: 8px 25px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,#ff8acb,#ff60b8);
+  color: #45102f;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 23px;
+}
+
+#reasonText {
+  font-family: 'Pacifico',cursive;
+  font-weight: 400;
+  font-size: clamp(1.65rem,5.3vw,2.65rem);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 590px;
+  overflow-wrap: anywhere;
+}
+
+.card-divider {
+  color: #8f285f;
+  font-size: 29px;
+  margin: 14px 0 8px;
+}
+
+#reasonExtra {
+  font-family: 'Pacifico',cursive;
+  font-size: clamp(.98rem,3.5vw,1.25rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 25px 0 20px;
+}
+
+button {
+  font: 800 1rem 'Nunito',sans-serif;
+  color: #fff0fa;
+  padding: 13px 25px;
+  min-width: 145px;
+  border: 2px solid #ff83cb;
+  border-radius: 99px;
+  background: rgba(28,7,27,.78);
+  box-shadow: 0 0 13px rgba(255,75,180,.34);
+  cursor: pointer;
+  transition: transform .2s,background .2s,box-shadow .2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(255,55,167,.28);
+  box-shadow: 0 0 22px rgba(255,75,180,.62);
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#nextBtn {
+  background: linear-gradient(100deg,#ff73c1,#ed299a);
+  border-color: #ffb2df;
+  color: white;
+}
+
+.footer {
+  font-family: 'Pacifico',cursive;
+  font-size: clamp(1.35rem,5vw,2rem);
+  color: #ff9bd4;
+  text-shadow: 0 0 13px #ff48ae;
+  margin-top: 5px;
+}
+
+.final-message {
+  display: none;
+  margin: 20px auto 0;
+  max-width: 600px;
+  padding: 22px;
+  border: 1px solid rgba(255,151,213,.6);
+  border-radius: 22px;
+  background: rgba(255,92,182,.12);
+  color: #ffe7f5;
+  line-height: 1.7;
+  animation: appear .6s ease both;
+}
+
+.final-message strong {
+  display: block;
+  font-family: 'Pacifico',cursive;
+  font-size: 1.55rem;
+  color: #ff9bd4;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.sparkle {
+  position: fixed;
+  color: #ff8dce;
+  opacity: .7;
+  pointer-events: none;
+  animation: float 5s ease-in-out infinite;
+  z-index: 0;
+}
+
+.s1 { top: 9%; left: 7%; font-size: 27px; }
+.s2 { top: 22%; right: 8%; font-size: 22px; animation-delay: 1s; }
+.s3 { bottom: 12%; left: 10%; font-size: 32px; animation-delay: 2s; }
+.s4 { bottom: 20%; right: 9%; font-size: 28px; animation-delay: .5s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-13px) rotate(9deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.changing {
+  animation: appear .25s ease;
+}
+
+@media (max-width:520px) {
+  body { padding: 25px 13px; }
+  .reason-card {
+    min-height: 330px;
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+  .controls { gap: 10px; }
+  button {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 10px;
+    font-size: .92rem;
+  }
+  .progress-area { gap: 8px; }
+  .progress-label { min-width: 58px; font-size: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<span class="sparkle s1">♡</span>
+<span class="sparkle s2">✦</span>
+<span class="sparkle s3">♡</span>
+<span class="sparkle s4">✧</span>
+
+<main class="wrap">
+
+  <div class="tiny-heart">♡</div>
+
+  <h1>100 Razones</h1>
+  <p class="subtitle">por las que te elijo</p>
+  <span class="nickname">mi pugluita ♡</span>
+
+  <div class="progress-area">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-label" id="progressLabel">1 / 100 ♡</span>
+  </div>
+
+  <section class="reason-card" aria-live="polite">
+    <div class="card-heart">♡</div>
+    <div class="reason-number" id="reasonNumber">Razón N.º 1</div>
+    <p id="reasonText">Porque me encanta que seas vos.</p>
+    <div class="card-divider">♡</div>
+    <p id="reasonExtra">Y no cambiaría eso por nada.</p>
+  </section>
+
+  <div class="controls">
+    <button id="prevBtn" type="button" disabled>
+      ← Anterior
+    </button>
+    <button id="nextBtn" type="button">
+      Siguiente →
+    </button>
+  </div>
+
+  <div class="footer">Te amo Mi cuchurumin ♡</div>
+
+  <section class="final-message" id="finalMessage">
+    <strong>Y si llegaste hasta acá… ♡</strong>
+    Estas son 100 razones, pero podría encontrar muchísimas más.
+    Gracias por ser vos, por compartir tu vida conmigo y por hacerme tan feliz.
+    Te volvería a elegir hoy, mañana y siempre.
+    Te amo, mi pugluita.
+  </section>
+
+</main>
+
+<script>
+
+// LAS 100 RAZONES
+// Después podemos personalizarlas con cosas de ustedes.
+
+const razones = [
+  "Porque me encanta que seas vos.",
+  "Porque tu sonrisa puede cambiarme el día.",
+  "Porque me gusta hablar con vos de cualquier cosa.",
+  "Porque hasta tus ocurrencias más inesperadas me hacen reír.",
+  "Porque me encanta cómo sos, sin tener que cambiar nada.",
+  "Porque me hacés sentir querido.",
+  "Porque siempre encuentro un motivo para pensarte.",
+  "Porque escuchar tu voz me hace bien.",
+  "Porque me gusta saber cómo estuvo tu día.",
+  "Porque sos mi persona favorita para compartir mis cosas.",
+  "Porque tenés una forma única de hacerme sonreír.",
+  "Porque me encanta cuando te emocionás por algo.",
+  "Porque tus pequeños detalles significan muchísimo para mí.",
+  "Porque me gusta conocerte un poquito más cada día.",
+  "Porque con vos puedo ser yo mismo.",
+  "Porque hasta las charlas más simples se vuelven especiales.",
+  "Porque me encanta tu manera de ver las cosas.",
+  "Porque tenés algo que no encuentro en nadie más.",
+  "Porque me hacés sentir afortunado de tenerte.",
+  "Porque simplemente me encanta existir en el mismo mundo que vos.",
+  "Porque me gusta acompañarte en tus días buenos y en los no tan buenos.",
+  "Porque quiero escucharte incluso cuando no sabés bien qué decir.",
+  "Porque me importa lo que sentís.",
+  "Porque tus alegrías también me ponen feliz.",
+  "Porque quiero ser alguien con quien puedas contar.",
+  "Porque me encanta cuando compartís tus sueños conmigo.",
+  "Porque admiro muchas cosas de vos.",
+  "Porque tenés una forma muy tuya de hacer todo especial.",
+  "Porque me gusta descubrir tus gustos y tus pequeñas manías.",
+  "Porque cada día encuentro algo nuevo que me encanta de vos.",
+  "Porque la distancia no cambia lo que siento.",
+  "Porque aunque no pueda abrazarte ahora, siempre quiero hacerte sentir cerca.",
+  "Porque espero con ganas cada momento que compartimos.",
+  "Porque un mensaje tuyo puede alegrarme el día.",
+  "Porque me hacés extrañarte de una manera linda.",
+  "Porque quiero que algún día la distancia sea solamente un recuerdo.",
+  "Porque sueño con todos los abrazos que todavía nos debemos.",
+  "Porque me gusta imaginar nuestras próximas visitas.",
+  "Porque incluso lejos, sos parte de mi día a día.",
+  "Porque elegirte también significa apostar por nosotros.",
+  "Porque me encanta recordar nuestras conversaciones.",
+  "Porque hay momentos con vos que guardo con muchísimo cariño.",
+  "Porque nuestras risas son de mis recuerdos favoritos.",
+  "Porque me gusta cuando hacemos planes, aunque sean chiquitos.",
+  "Porque cada recuerdo juntos tiene un lugar especial en mí.",
+  "Porque me encanta cuando nos contamos cualquier pavada.",
+  "Porque nuestras bromas tienen ese algo que solo nosotros entendemos.",
+  "Porque quiero seguir juntando momentos con vos.",
+  "Porque todavía nos quedan un montón de historias por vivir.",
+  "Porque me gusta pensar en todo lo que construimos.",
+  "Porque quiero conocer cada versión de vos.",
+  "Porque no necesito que estés perfecta para amarte.",
+  "Porque también quiero estar cuando las cosas se compliquen.",
+  "Porque me enseñás que querer a alguien también es cuidar.",
+  "Porque me importa verte bien y tranquila.",
+  "Porque quiero celebrar tus logros como si fueran míos.",
+  "Porque me encanta cuando me contás algo que te apasiona.",
+  "Porque tu forma de ser tiene un lugar enorme en mi corazón.",
+  "Porque me hacés querer ser una mejor persona.",
+  "Porque con vos aprendí a valorar todavía más los pequeños momentos.",
+  "Porque me gusta imaginar una vida llena de planes con vos.",
+  "Porque quiero conocer lugares nuevos a tu lado.",
+  "Porque me ilusiona pensar en nuestros próximos viajes.",
+  "Porque quiero compartir desayunos, tardes y noches con vos.",
+  "Porque sueño con esos días en los que no tengamos que despedirnos.",
+  "Porque quiero que tengamos miles de fotos y recuerdos.",
+  "Porque me gustaría acompañarte en cada etapa que venga.",
+  "Porque quiero seguir creciendo junto a vos.",
+  "Porque todavía tenemos muchísimas cosas por descubrir.",
+  "Porque cuando pienso en el futuro, me gusta imaginarte ahí.",
+  "Porque me encanta tu lado tierno.",
+  "Porque tus mensajes inesperados me sacan una sonrisa.",
+  "Porque me gusta cuando me hacés reír sin darte cuenta.",
+  "Porque amo esos detalles tuyos que quizás ni notás.",
+  "Porque me encanta cuando compartís algo solo porque te acordaste de mí.",
+  "Porque me gusta cuidarte a mi manera.",
+  "Porque quiero que siempre tengas un lugar seguro conmigo.",
+  "Porque me importa escucharte y entenderte.",
+  "Porque no quiero querer solamente tus días fáciles, también quiero acompañarte en los difíciles.",
+  "Porque me gusta que podamos aprender juntos.",
+  "Porque sos una persona que vale muchísimo.",
+  "Porque no necesito grandes regalos para sentirme feliz con vos.",
+  "Porque un ratito hablando con vos puede ser lo mejor de mi día.",
+  "Porque me encanta la confianza que vamos construyendo.",
+  "Porque quiero seguir eligiéndote en los detalles de todos los días.",
+  "Porque me gusta cómo suena un futuro en el que estamos juntos.",
+  "Porque quiero cumplir muchos de nuestros planes.",
+  "Porque me hacés sentir que vale la pena intentarlo.",
+  "Porque nuestra historia todavía tiene un montón de páginas por escribir.",
+  "Porque me encanta tenerte en mi vida.",
+  "Porque no hay otra persona con la que quiera compartir esto de la misma manera.",
+  "Porque sos única para mí.",
+  "Porque te elijo incluso en los días en los que todo cuesta un poquito más.",
+  "Porque quiero seguir aprendiendo a amarte como merecés.",
+  "Porque cada día tengo una nueva razón para quererte.",
+  "Porque no cambiaría nuestra historia por una historia perfecta.",
+  "Porque lo que siento por vos no entra en una sola tarjeta.",
+  "Porque si pudiera volver al principio, volvería a elegir conocerte.",
+  "Porque quiero seguir sumando recuerdos, abrazos y sueños con vos.",
+  "Porque entre tantas personas, mi corazón te sigue eligiendo a vos.",
+  "Porque sos mi pugluita y siempre voy a tener un motivo para decirte cuánto te amo."
+];
+
+let indice = 0;
+
+const reasonNumber = document.getElementById("reasonNumber");
+const reasonText = document.getElementById("reasonText");
+const reasonExtra = document.getElementById("reasonExtra");
+const progressFill = document.getElementById("progressFill");
+const progressLabel = document.getElementById("progressLabel");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const finalMessage = document.getElementById("finalMessage");
+
+function mostrarRazon() {
+
+  const numero = indice + 1;
+
+  reasonNumber.textContent = `Razón N.º ${numero}`;
+  reasonText.textContent = razones[indice];
+
+  reasonExtra.textContent = numero === 100
+    ? "Y esta tampoco alcanza para decirte todo lo que te amo."
+    : "Y no cambiaría eso por nada ♡";
+
+  progressLabel.textContent = `${numero} / 100 ♡`;
+  progressFill.style.width = `${numero}%`;
+
+  prevBtn.disabled = indice === 0;
+  nextBtn.disabled = indice === razones.length - 1;
+
+  finalMessage.style.display =
+    indice === 99 ? "block" : "none";
+
+  const card = document.querySelector(".reason-card");
+
+  card.classList.remove("changing");
+  void card.offsetWidth;
+  card.classList.add("changing");
+}
+
+prevBtn.addEventListener("click", () => {
+
+  if (indice > 0) {
+    indice--;
+    mostrarRazon();
+  }
+
+});
+
+nextBtn.addEventListener("click", () => {
+
+  if (indice < razones.length - 1) {
+    indice++;
+    mostrarRazon();
+  }
+
+});
+
+mostrarRazon();
+
+</script>
+
+</body>
+</html>
